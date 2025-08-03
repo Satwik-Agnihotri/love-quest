@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 6: Memory Flip 💞</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('../assets/bg/bg.png') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .memory-container {
+      z-index: 1;
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(245, 245, 220, 0.7);
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      grid-gap: 10px;
+      background-image: url('../assets/bg/heart.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+    }
+
+    .card-container {
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+      pointer-events: none;
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-radius: 8px;
+    }
+
+    .card-back {
+      background-color: #f8bbd0;
+    }
+
+    .card-front {
+      background-color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .message {
+      text-align: center;
+      color: green;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h2 style="color: white; text-align: center; margin-bottom: 10px;">Level 6: Match the Memories 💞</h2>
+    <div class="memory-container" id="memoryGame"></div>
+    <div id="winMessage" class="message"></div>
+  </div>
+
+  <script>
+    const emojis = ['💖', '🌸', '🎁', '💌', '🧸', '🎀', '👩‍❤️‍👨', '🍫'];
+    let cards = [...emojis, ...emojis];
+    let firstCard = null;
+    let secondCard = null;
+    let lock = false;
+    let matches = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function createBoard() {
+      shuffle(cards);
+      const board = document.getElementById('memoryGame');
+      cards.forEach((emoji) => {
+        const cardContainer = document.createElement('div');
+        cardContainer.className = 'card-container';
+        
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.emoji = emoji;
+
+        const backFace = document.createElement('div');
+        backFace.className = 'card-face card-back';
+        
+        const frontFace = document.createElement('div');
+        frontFace.className = 'card-face card-front';
+        frontFace.textContent = emoji;
+
+        card.appendChild(backFace);
+        card.appendChild(frontFace);
+        cardContainer.appendChild(card);
+        
+        cardContainer.addEventListener('click', flipCard);
+        board.appendChild(cardContainer);
+      });
+    }
+
+    function flipCard(e) {
+      const card = e.currentTarget.querySelector('.card');
+      if (lock || card.classList.contains('flipped')) return;
+
+      card.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = card;
+      } else {
+        secondCard = card;
+        lock = true;
+        setTimeout(checkMatch, 1200);
+      }
+    }
+
+    function checkMatch() {
+      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+        matches++;
+        if (matches === emojis.length) {
+          document.getElementById('winMessage').innerHTML = "You matched all the love symbols! 🥰 <br><button onclick=\"goBack()\">Back to Maze</button>";
+        }
+      } else {
+        firstCard.classList.remove('flipped');
+        secondCard.classList.remove('flipped');
+      }
+      [firstCard, secondCard] = [null, null];
+      lock = false;
+    }
+
+    function goBack() {
+      window.location.href = '../index.html';
+    }
+
+    createBoard();
+  </script>
+</body>
+</html>

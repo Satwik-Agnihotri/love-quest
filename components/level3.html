@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 3: Quote Quiz 📝</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('../assets/bg/bg.png') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .quote-container {
+      z-index: 1;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(245, 245, 220, 0.7); /* Subtle white-beige mix */
+      text-align: center;
+      max-width: 600px;
+      background-image: url('../assets/bg/heart.png'); /* Heart background for container */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="quote-container">
+  <img src="../assets/jia.jpeg" style="max-width: 50%; height: auto; border-radius: 8px;">
+  <h2>Level 3: Complete the Quote ✍️</h2>
+  <p>"Uhhhhh Did I miss something..?"</p>
+  <input type="text" id="quoteAnswer" placeholder="Finish the quote...">
+  <button onclick="checkQuote()">Submit</button>
+  <div id="quoteResult" class="result"></div>
+</div>
+
+  <script>
+    function checkQuote() {
+      const answer = document.getElementById("quoteAnswer").value.trim().toLowerCase();
+      const correct = "Aah how sure I could be that you would text within 5 mins";
+      if (answer === correct) {
+        document.getElementById("quoteResult").innerHTML = `
+          <p style='color:green;'>Beautiful! You remembered ❤️</p>
+          <button onclick="goBack()">Back to Maze</button>
+        `;
+      } else {
+        document.getElementById("quoteResult").innerHTML = "<p style='color:red;'>Hmm... try again 🥺</p>";
+      }
+    }
+
+    function goBack() {
+      window.location.href = "../index.html";
+    }
+  </script>
+</body>
+</html>

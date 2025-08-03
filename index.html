@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Quest 💌</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: white;
+    }
+    
+.reset-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(233, 30, 99, 0.5); /* This makes the button translucent */
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+  </style>
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="544" height="480"></canvas>
+  </div>
+  <button class="reset-button" onclick="resetGame()">Reset Game</button>
+  <script src="data/map.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

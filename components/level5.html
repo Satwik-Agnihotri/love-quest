@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 5: Emoji Decoder 💌</title>
+  <style>
+    body {
+      margin: 0;
+      background: url('../assets/bg/bg.png') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .emoji-container {
+      position: relative;
+      z-index: 1;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(245, 245, 220, 0.7); /* Subtle white-beige mix */
+      text-align: center;
+      max-width: 400px;
+      background-image: url('../assets/bg/heart.png'); /* Heart background for container */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 10px 20px;
+      background: #f06292;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji-container">
+    <h2>Level 5: Emoji Decoder 🧠</h2>
+    <p>Guess what this means: <strong>👋 📉   🧋</strong></p>
+    <input type="text" id="emojiAnswer" placeholder="Type your answer..." />
+    <button onclick="checkAnswer()">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const correctAnswer = "hello boba";
+
+    function checkAnswer() {
+      const userInput = document.getElementById("emojiAnswer").value.toLowerCase().trim();
+      const result = document.getElementById("result");
+      if (userInput === correctAnswer) {
+        result.innerHTML = "<p style='color:green;'>Correct! You're amazing 🌟</p><button onclick=\"goBack()\">Back to Maze</button>";
+      } else {
+        result.textContent = "Oops! Try again 💭";
+        result.style.color = "red";
+      }
+    }
+
+    function goBack() {
+      window.location.href = '../index.html';
+    }
+  </script>
+</body>
+</html>

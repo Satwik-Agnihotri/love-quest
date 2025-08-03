@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 2: Memory Quiz 🧠</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('../assets/bg/bg.png') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .quiz-container {
+      z-index: 1;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(245, 245, 220, 0.7); /* Subtle white-beige mix */
+      max-width: 500px;
+      text-align: center;
+      background-image: url('../assets/bg/heart.png'); /* Heart background for container */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: #eaeaea;
+      color: rgb(30, 27, 27);
+      transition: 0.2s;
+    }
+
+    .option-btn:hover {
+      background-color: #df56df;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>Level 2: Memory Quiz 💭</h2>
+    <p>First movie that we watch together in Theatre?</p>
+    <button class="option-btn" onclick="checkAnswer('a')">A. Gadar 2</button>
+    <button class="option-btn" onclick="checkAnswer('b')">B. Dream Girl 2</button>
+    <button class="option-btn" onclick="checkAnswer('c')">C. Jawan</button>
+    <button class="option-btn" onclick="checkAnswer('d')">D. Stree 2</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function checkAnswer(option) {
+      const correct = 'a'; // change this to the correct one
+      if (option === correct) {
+        document.getElementById('result').innerHTML = `
+          <p style="color: green;">Correct! 😍 You remember!</p>
+          <button onclick="goBack()">Back to Maze</button>
+        `;
+      } else {
+        document.getElementById('result').innerHTML = "<p style='color:red;'>Nope! Try again 🥺</p>";
+      }
+    }
+
+    function goBack() {
+      window.location.href = "../index.html";
+    }
+  </script>
+</body>
+</html>
